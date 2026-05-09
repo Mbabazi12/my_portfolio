@@ -1,16 +1,20 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Syne, DM_Mono } from "next/font/google";
+import { Cormorant_Garamond, Raleway, DM_Mono } from "next/font/google";
 import "./globals.css";
 
-const playfair = Playfair_Display({
+// Charming high-contrast editorial serif — used for all headings & italic accents
+const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
-  variable: "--font-playfair",
+  variable: "--font-playfair", // keep var name so components need no changes
+  weight: ["300", "400", "500", "600", "700"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 
-const syne = Syne({
+// Elegant geometric sans — used for body copy, labels & UI
+const raleway = Raleway({
   subsets: ["latin"],
-  variable: "--font-syne",
+  variable: "--font-syne", // keep var name so components need no changes
   display: "swap",
 });
 
@@ -33,7 +37,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${playfair.variable} ${syne.variable} ${dmMono.variable}`}
+      className={`${cormorant.variable} ${raleway.variable} ${dmMono.variable}`}
     >
       <body className="font-syne antialiased">{children}</body>
     </html>
