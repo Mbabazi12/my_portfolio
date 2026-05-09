@@ -1,5 +1,9 @@
 "use client";
 
+import { useState } from "react";
+
+const FORMSPREE_ENDPOINT = "https://formspree.io/f/xnjwgyry";
+
 const CONTACT_LINKS = [
   {
     icon: "✉",
@@ -27,12 +31,53 @@ const CONTACT_LINKS = [
   },
 ];
 
+const FIELDS = [
+  { id: "name", label: "Your name", type: "text", placeholder: "Ex: Mbabazi" },
+  {
+    id: "email",
+    label: "Email address",
+    type: "email",
+    placeholder: "Ex: mbabazi@gmail.com",
+  },
+  {
+    id: "subject",
+    label: "Subject",
+    type: "text",
+    placeholder: "Ex: Project collaboration",
+  },
+] as const;
+
+type Status = "idle" | "loading" | "success" | "error";
+
 export default function Contact() {
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  const [status, setStatus] = useState<Status>("idle");
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    alert("Message sent! I'll get back to you soon.");
-    (e.target as HTMLFormElement).reset();
+    setStatus("loading");
+
+    try {
+      const res = await fetch(FORMSPREE_ENDPOINT, {
+        method: "POST",
+        body: new FormData(e.currentTarget),
+        headers: { Accept: "application/json" },
+      });
+
+      if (res.ok) {
+        setStatus("success");
+        (e.target as HTMLFormElement).reset();
+      } else {
+        setStatus("error");
+      }
+    } catch {
+      setStatus("error");
+    }
   }
+
+  const inputClass =
+    "w-full bg-white/[0.05] border border-white/10 rounded px-4 py-3 text-white placeholder:text-white/20 focus:outline-none focus:border-leaf transition-colors font-syne text-sm";
+  const labelClass =
+    "block font-syne text-[10px] text-white/35 uppercase tracking-widest mb-2";
 
   return (
     <section id="contact" className="bg-ink py-24 lg:py-32">
@@ -56,9 +101,7 @@ export default function Contact() {
                   key={link.label}
                   href={link.href}
                   className="flex items-center gap-4 group"
-                  target={
-                    link.href.startsWith("http") ? "_blank" : undefined
-                  }
+                  target={link.href.startsWith("http") ? "_blank" : undefined}
                   rel={
                     link.href.startsWith("http")
                       ? "noopener noreferrer"
@@ -82,69 +125,85 @@ export default function Contact() {
           </div>
 
           {/* ── Right: form ── */}
-          <form onSubmit={handleSubmit} className="space-y-5">
-            {(
-              [
-                {
-                  id: "name",
-                  label: "Your name",
-                  type: "text",
-                  placeholder: "Jane Doe",
-                },
-                {
-                  id: "email",
-                  label: "Email address",
-                  type: "email",
-                  placeholder: "jane@example.com",
-                },
-                {
-                  id: "subject",
-                  label: "Subject",
-                  type: "text",
-                  placeholder: "Project collaboration",
-                },
-              ] as const
-            ).map((field) => (
-              <div key={field.id}>
-                <label
-                  htmlFor={field.id}
-                  className="block font-syne text-[10px] text-white/35 uppercase tracking-widest mb-2"
+          <div>
+            {status === "success" ? (
+              /* Success state */
+              <div className="h-full flex flex-col items-center justify-center text-center py-16 gap-5">
+                <div className="w-14 h-14 rounded-full bg-leaf/20 border border-leaf/40 flex items-center justify-center text-2xl">
+                  ✓
+                </div>
+                <h3 className="font-playfair text-2xl font-bold text-white">
+                  Message sent!
+                </h3>
+                <p className="font-syne text-sm text-white/50 max-w-xs">
+                  Thanks for reaching out. I&apos;ll get back to you at{" "}
+                  <span className="text-white/70">mbabazi069@gmail.com</span>{" "}
+                  as soon as possible.
+                </p>
+                <button
+                  onClick={() => setStatus("idle")}
+                  className="mt-2 font-syne text-sm text-leaf underline underline-offset-4 hover:text-leaf/70 transition-colors"
                 >
-                  {field.label}
-                </label>
-                <input
-                  id={field.id}
-                  type={field.type}
-                  required
-                  placeholder={field.placeholder}
-                  className="w-full bg-white/[0.05] border border-white/10 rounded px-4 py-3 text-white placeholder:text-white/20 focus:outline-none focus:border-leaf transition-colors font-syne text-sm"
-                />
+                  Send another message
+                </button>
               </div>
-            ))}
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-5">
+                {FIELDS.map((field) => (
+                  <div key={field.id}>
+                    <label htmlFor={field.id} className={labelClass}>
+                      {field.label}
+                    </label>
+                    <input
+                      id={field.id}
+                      name={field.id}
+                      type={field.type}
+                      required
+                      placeholder={field.placeholder}
+                      disabled={status === "loading"}
+                      className={inputClass}
+                    />
+                  </div>
+                ))}
 
-            <div>
-              <label
-                htmlFor="message"
-                className="block font-syne text-[10px] text-white/35 uppercase tracking-widest mb-2"
-              >
-                Message
-              </label>
-              <textarea
-                id="message"
-                required
-                rows={5}
-                placeholder="Tell me about your project..."
-                className="w-full bg-white/[0.05] border border-white/10 rounded px-4 py-3 text-white placeholder:text-white/20 focus:outline-none focus:border-leaf transition-colors font-syne text-sm resize-none"
-              />
-            </div>
+                <div>
+                  <label htmlFor="message" className={labelClass}>
+                    Message
+                  </label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    required
+                    rows={5}
+                    placeholder="Tell me about your project..."
+                    disabled={status === "loading"}
+                    className={`${inputClass} resize-none`}
+                  />
+                </div>
 
-            <button
-              type="submit"
-              className="w-full bg-leaf text-white font-syne text-sm py-4 rounded hover:bg-[var(--accent)] transition-colors"
-            >
-              Send message →
-            </button>
-          </form>
+                {status === "error" && (
+                  <p className="font-syne text-sm text-red-400">
+                    Something went wrong. Please try again or email me directly.
+                  </p>
+                )}
+
+                <button
+                  type="submit"
+                  disabled={status === "loading"}
+                  className="w-full bg-leaf text-white font-syne text-sm py-4 rounded hover:bg-[var(--accent)] transition-colors disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                >
+                  {status === "loading" ? (
+                    <>
+                      <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                      Sending…
+                    </>
+                  ) : (
+                    "Send message →"
+                  )}
+                </button>
+              </form>
+            )}
+          </div>
         </div>
       </div>
     </section>
