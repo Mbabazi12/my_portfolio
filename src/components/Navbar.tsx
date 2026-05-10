@@ -25,7 +25,8 @@ export default function Navbar() {
       >
         <div className="max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between h-16">
           {/* Logo */}
-          <a href="#" className="font-playfair text-xl font-bold text-ink">
+          <a href="#" className="flex items-center gap-2 font-playfair text-xl font-bold text-ink">
+            <span className="font-mono text-sm font-bold text-leaf leading-none">&lt;/&gt;</span>
             Mbabazi<span className="text-leaf">.</span>
           </a>
 
