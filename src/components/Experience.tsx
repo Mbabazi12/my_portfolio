@@ -1,7 +1,7 @@
 const TIMELINE = [
   {
     year: "2024",
-    role: "Industrial Attachment",
+    role: "Mobile Developer Intern",
     company: "Andela Rwanda",
     detail:
       "Participated in technical team activities and professional engineering workflows at one of Africa's top software programs.",
