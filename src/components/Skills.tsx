@@ -1,75 +1,85 @@
-type Skill = { name: string; level: number };
+"use client";
 
-const CATEGORIES: { title: string; skills: Skill[] }[] = [
+import { useState } from "react";
+
+type Category = {
+  id: string;
+  title: string;
+  skills: { name: string; level: "Expert" | "Advanced" | "Proficient" }[];
+};
+
+const CATEGORIES: Category[] = [
   {
+    id: "frontend",
     title: "Frontend",
     skills: [
-      { name: "React Native", level: 5 },
-      { name: "Next.js", level: 4 },
-      { name: "React", level: 4 },
-      { name: "TypeScript", level: 4 },
-      { name: "Tailwind CSS", level: 5 },
-      { name: "JavaScript", level: 4 },
-      { name: "HTML / CSS", level: 5 },
-      { name: "Expo Router", level: 4 },
+      { name: "React", level: "Advanced" },
+      { name: "Next.js", level: "Advanced" },
+      { name: "TypeScript", level: "Advanced" },
+      { name: "JavaScript", level: "Advanced" },
+      { name: "Tailwind CSS", level: "Expert" },
+      { name: "HTML / CSS", level: "Expert" },
     ],
   },
   {
-    title: "Backend & Data",
+    id: "mobile",
+    title: "Mobile",
     skills: [
-      { name: "PHP + PDO", level: 4 },
-      { name: "MySQL", level: 4 },
-      { name: "GraphQL", level: 4 },
-      { name: "Apollo Client", level: 3 },
-      { name: "Supabase", level: 4 },
-      { name: "REST API Integration", level: 5 },
+      { name: "React Native", level: "Expert" },
+      { name: "Expo & Expo Router", level: "Advanced" },
+      { name: "Flutter", level: "Proficient" },
+      { name: "Mobile UI/UX", level: "Advanced" },
     ],
   },
   {
-    title: "Tools & Practices",
+    id: "backend",
+    title: "Backend & APIs",
     skills: [
-      { name: "Git / GitHub", level: 5 },
-      { name: "Figma", level: 3 },
-      { name: "VS Code", level: 5 },
-      { name: "Responsive Design", level: 5 },
-      { name: "Mobile App Dev", level: 4 },
-      { name: "Debugging", level: 5 },
+      { name: "REST APIs", level: "Expert" },
+      { name: "GraphQL", level: "Advanced" },
+      { name: "Supabase", level: "Advanced" },
+      { name: "PHP + PDO", level: "Advanced" },
+      { name: "MySQL", level: "Advanced" },
+      { name: "Firebase", level: "Proficient" },
+    ],
+  },
+  {
+    id: "tools",
+    title: "Tools",
+    skills: [
+      { name: "Git / GitHub", level: "Expert" },
+      { name: "Figma", level: "Proficient" },
+      { name: "VS Code", level: "Expert" },
+      { name: "Component Architecture", level: "Advanced" },
+      { name: "Auth Flows", level: "Advanced" },
+      { name: "Performance Optimization", level: "Proficient" },
     ],
   },
 ];
 
-function Dots({ level }: { level: number }) {
-  return (
-    <div className="flex gap-1.5 shrink-0">
-      {Array.from({ length: 5 }).map((_, i) => (
-        <div
-          key={i}
-          className={`w-2 h-2 rounded-full ${
-            i < level
-              ? "bg-leaf"
-              : "bg-paper3 border border-[var(--border2)]"
-          }`}
-        />
-      ))}
-    </div>
-  );
-}
+const LEVEL_DOT: Record<string, string> = {
+  Expert: "bg-leaf",
+  Advanced: "bg-gold",
+  Proficient: "bg-muted",
+};
 
-function SkillRow({ name, level }: Skill) {
-  return (
-    <div className="flex items-center justify-between py-3 border-b border-[var(--border)] last:border-none gap-4">
-      <span className="font-syne text-sm text-ink">{name}</span>
-      <Dots level={level} />
-    </div>
-  );
-}
+const LEVEL_TEXT: Record<string, string> = {
+  Expert: "text-leaf",
+  Advanced: "text-gold",
+  Proficient: "text-muted",
+};
 
 export default function Skills() {
+  const [active, setActive] = useState("frontend");
+
+  const current = CATEGORIES.find((c) => c.id === active)!;
+
   return (
     <section id="skills" className="bg-paper py-24 lg:py-32">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
+
         {/* Heading */}
-        <div className="mb-16">
+        <div className="mb-14">
           <p className="font-syne text-sm tracking-[0.2em] uppercase text-muted mb-3">
             What I work with
           </p>
@@ -78,25 +88,59 @@ export default function Skills() {
           </h2>
         </div>
 
-        {/* Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 border border-[var(--border2)] rounded-xl overflow-hidden">
-          {CATEGORIES.map((cat, i) => (
-            <div
-              key={cat.title}
-              className={`p-8 ${
-                i < CATEGORIES.length - 1
-                  ? "border-b md:border-b-0 md:border-r border-[var(--border2)]"
-                  : ""
-              }`}
-            >
-              <h3 className="font-playfair text-xl font-bold text-ink mb-6 pb-5 border-b border-[var(--border2)]">
+        <div className="grid grid-cols-1 lg:grid-cols-[220px_1fr] gap-10 lg:gap-16">
+
+          {/* ── Left: category tabs ── */}
+          <div className="flex lg:flex-col gap-2 flex-wrap">
+            {CATEGORIES.map((cat) => (
+              <button
+                key={cat.id}
+                onClick={() => setActive(cat.id)}
+                className={`text-left px-4 py-3 rounded-lg font-syne text-sm transition-all duration-150 ${
+                  active === cat.id
+                    ? "bg-leaf text-white font-semibold"
+                    : "text-muted hover:text-ink hover:bg-paper3"
+                }`}
+              >
                 {cat.title}
-              </h3>
-              {cat.skills.map((skill) => (
-                <SkillRow key={skill.name} {...skill} />
+              </button>
+            ))}
+
+            {/* Legend */}
+            <div className="hidden lg:flex flex-col gap-2 mt-8 pt-8 border-t border-[var(--border)]">
+              {(["Expert", "Advanced", "Proficient"] as const).map((lvl) => (
+                <div key={lvl} className="flex items-center gap-2">
+                  <span className={`w-2 h-2 rounded-full shrink-0 ${LEVEL_DOT[lvl]}`} />
+                  <span className="font-syne text-xs text-muted">{lvl}</span>
+                </div>
               ))}
             </div>
-          ))}
+          </div>
+
+          {/* ── Right: skill list ── */}
+          <div>
+            <p className="font-syne text-xs uppercase tracking-[0.2em] text-muted mb-6">
+              {current.title}
+            </p>
+            <div className="divide-y divide-[var(--border)]">
+              {current.skills.map((skill) => (
+                <div
+                  key={skill.name}
+                  className="flex items-center justify-between py-4"
+                >
+                  <span className="font-syne text-sm text-ink">
+                    {skill.name}
+                  </span>
+                  <span
+                    className={`flex items-center gap-1.5 font-syne text-xs ${LEVEL_TEXT[skill.level]}`}
+                  >
+                    <span className={`w-1.5 h-1.5 rounded-full ${LEVEL_DOT[skill.level]}`} />
+                    {skill.level}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>

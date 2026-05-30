@@ -3,18 +3,18 @@
 @tailwind utilities;
 
 :root {
-  --ink: #0e0e10;
-  --paper: #f7f4ee;
-  --paper2: #efece4;
-  --paper3: #e5e1d6;
-  --muted: #8a8577;
-  --accent: #1a3a2a;
-  --leaf: #2d6a47;
-  --leaf-light: #c8e8d4;
-  --gold: #b8860b;
-  --gold-light: #f0dea0;
-  --border: rgba(14, 14, 16, 0.1);
-  --border2: rgba(14, 14, 16, 0.18);
+  --ink: #e8e4dc;
+  --paper: #141416;
+  --paper2: #1a1c1e;
+  --paper3: #222428;
+  --muted: #7a7870;
+  --accent: #3d8c5e;
+  --leaf: #3a8c5c;
+  --leaf-light: #1a3328;
+  --gold: #c9960d;
+  --gold-light: #2a2010;
+  --border: rgba(232, 228, 220, 0.08);
+  --border2: rgba(232, 228, 220, 0.13);
 }
 
 html {

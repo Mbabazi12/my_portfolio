@@ -75,23 +75,33 @@ export default function About() {
 
             <div className="space-y-5 text-muted font-syne leading-relaxed mb-12">
               <p>
-                I&apos;m a Frontend &amp; Mobile Developer with a passion for
-                building clean, user-centered digital products. My stack spans
-                React Native, Next.js, TypeScript, Tailwind CSS, and backend
-                tools like PHP, MySQL, GraphQL, and Supabase.
+                I&apos;m a Frontend &amp; Mobile Developer who genuinely enjoys
+                the challenge of turning complex requirements into clean,
+                intuitive interfaces. My focus is on building scalable,
+                component-driven UIs — whether that&apos;s a cross-platform
+                mobile app in React Native or a server-rendered web platform in
+                Next.js.
               </p>
               <p>
-                In 2024, I completed an Industrial Attachment at Andela Rwanda
-                — one of Africa&apos;s leading software engineering programs —
-                where I contributed to technical team workflows and gained
-                real-world engineering experience alongside seasoned
-                professionals.
+                I care about the details that make software feel right: smooth
+                navigation flows, responsive layouts that hold up on any screen,
+                authentication that doesn&apos;t frustrate users, and API
+                integrations that are reliable and well-structured. I&apos;ve
+                worked across the stack — from PHP &amp; MySQL backends to
+                GraphQL APIs and Supabase — which gives me a practical
+                understanding of how the full system fits together.
               </p>
               <p>
-                I&apos;m currently pursuing a Bachelor&apos;s degree at the
-                University of Kigali, expected to complete in January 2027,
-                while actively building full-stack and mobile projects as an
-                independent developer.
+                In 2024, I completed an Industrial Attachment at Andela Rwanda,
+                where I worked within an agile engineering team, contributed to
+                frontend implementation tasks, and sharpened my debugging and
+                project coordination skills alongside experienced engineers.
+              </p>
+              <p>
+                I&apos;m currently in my third year at the University of Kigali
+                while actively building and shipping projects as an independent
+                developer. I learn fast, take ownership of my work, and I&apos;m
+                always looking for the next problem worth solving.
               </p>
             </div>
 

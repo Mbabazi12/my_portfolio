@@ -3,17 +3,36 @@ const TIMELINE = [
     year: "2024",
     role: "Mobile Developer Intern",
     company: "Andela Rwanda",
+    type: "Internship",
     detail:
-      "Participated in technical team activities and professional engineering workflows at one of Africa's top software programs.",
+      "Collaborated in agile engineering workflows at one of Africa's leading software programs. Contributed to frontend implementation tasks, participated in code reviews, and supported debugging and project coordination alongside senior engineers.",
+    highlights: [
+      "Worked within structured sprint cycles and daily standups",
+      "Contributed to React Native UI implementation tasks",
+      "Gained hands-on experience with professional Git workflows and PR reviews",
+      "Developed debugging skills in a team-based engineering environment",
+    ],
   },
   {
-    year: "Ongoing",
-    role: "Student Developer & Freelancer",
-    company: "Independent",
+    year: "2023 – Now",
+    role: "Independent Developer & Freelancer",
+    company: "Self-employed",
+    type: "Freelance",
     detail:
-      "Building full-stack and mobile projects while completing a Bachelor's at the University of Kigali.",
+      "Building and shipping full-stack web and mobile projects independently while completing a Bachelor's degree. Responsible for the full development lifecycle — from architecture decisions to deployment.",
+    highlights: [
+      "Delivered a full-stack Library Management System (PHP, MySQL, Auth)",
+      "Built a Next.js appointment platform with Supabase and real-time data",
+      "Developed multiple React Native mobile screens with GraphQL integration",
+      "Managed deployments on Vercel with CI/CD via GitHub",
+    ],
   },
 ];
+
+const TYPE_STYLES: Record<string, string> = {
+  Internship: "bg-leaf/10 text-leaf border-leaf/20",
+  Freelance: "bg-gold/10 text-gold border-gold/30",
+};
 
 export default function Experience() {
   return (
@@ -30,9 +49,11 @@ export default function Experience() {
               <span className="italic text-leaf">growth.</span>
             </h2>
             <p className="font-syne text-muted leading-relaxed">
-              A focused track record of real-world engineering experience,
-              continuous learning, and hands-on project delivery — from
-              structured internships to independent freelance work.
+              A focused track record of real-world engineering experience —
+              from structured internships at top African tech programs to
+              independent project delivery. Every role has sharpened my
+              ability to write better code, work in teams, and ship things
+              that work.
             </p>
           </div>
 
@@ -56,17 +77,37 @@ export default function Experience() {
                 {/* Content column */}
                 <div className="relative pl-8">
                   {/* Dot on spine */}
-                  <div className="absolute -left-[5px] top-[5px] w-[10px] h-[10px] rounded-full bg-leaf border-2 border-paper" />
+                  <div className="absolute -left-[5px] top-[5px] w-[10px] h-[10px] rounded-full bg-leaf border-2 border-paper2" />
 
-                  <p className="font-syne font-semibold text-ink">
-                    {entry.role}
-                  </p>
-                  <p className="font-syne text-sm text-leaf mt-0.5 mb-2">
+                  <div className="flex items-center gap-2 flex-wrap mb-1">
+                    <p className="font-syne font-semibold text-ink">
+                      {entry.role}
+                    </p>
+                    <span
+                      className={`text-[10px] font-syne px-2 py-0.5 rounded-full border ${
+                        TYPE_STYLES[entry.type] ?? ""
+                      }`}
+                    >
+                      {entry.type}
+                    </span>
+                  </div>
+                  <p className="font-syne text-sm text-leaf mt-0.5 mb-3">
                     {entry.company}
                   </p>
-                  <p className="font-syne text-sm text-muted leading-relaxed">
+                  <p className="font-syne text-sm text-muted leading-relaxed mb-4">
                     {entry.detail}
                   </p>
+                  <ul className="space-y-1.5">
+                    {entry.highlights.map((h) => (
+                      <li
+                        key={h}
+                        className="flex items-start gap-2 font-syne text-xs text-muted"
+                      >
+                        <span className="text-leaf mt-0.5 shrink-0">→</span>
+                        {h}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </div>
             ))}

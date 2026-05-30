@@ -8,9 +8,9 @@ const FOOTER_LINKS = [
 
 export default function Footer() {
   return (
-    <footer className="bg-ink border-t border-white/[0.06] py-8">
+    <footer className="bg-paper border-t border-[var(--border)] py-8">
       <div className="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-5">
-        <p className="font-syne text-sm text-white/35">
+        <p className="font-syne text-sm text-muted">
           © 2025 Mbabazi Diane — Kigali, Rwanda
         </p>
 
@@ -19,7 +19,7 @@ export default function Footer() {
             <a
               key={link.label}
               href={link.href}
-              className="font-syne text-sm text-white/35 hover:text-white/75 transition-colors"
+              className="font-syne text-sm text-muted hover:text-ink transition-colors"
               target={link.href.startsWith("http") ? "_blank" : undefined}
               rel={
                 link.href.startsWith("http")
