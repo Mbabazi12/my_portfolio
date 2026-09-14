@@ -34,7 +34,7 @@ export default function Hero() {
           className="animate-fade-up font-mono text-muted text-sm tracking-widest mb-6"
           style={{ animationDelay: "0.15s" }}
         >
-          React Native · Next.js · TypeScript · Flutter
+          Java · Spring Boot · React Native · TypeScript
         </p>
 
         {/* Bio */}
@@ -42,10 +42,10 @@ export default function Hero() {
           className="animate-fade-up font-syne text-muted leading-relaxed max-w-md mb-10"
           style={{ animationDelay: "0.2s" }}
         >
-          I design and build performant mobile apps and web platforms — from
-          pixel-perfect UIs to REST &amp; GraphQL integrations. Currently
-          completing my Bachelor&apos;s at the University of Kigali while
-          shipping real-world projects independently.
+          I build practical backend services, web platforms, and mobile apps —
+          from secure APIs and database systems to REST and GraphQL
+          integrations. I&apos;m currently completing my Information Technology
+          degree at the University of Kigali.
         </p>
 
         {/* CTA row */}
@@ -92,9 +92,9 @@ export default function Hero() {
           style={{ animationDelay: "0.15s" }}
         >
           {[
-            { number: "5+", label: "Apps & Platforms Built" },
-            { number: "8+", label: "APIs Integrated" },
-            { number: "3+", label: "Client Projects Delivered" },
+            { number: "3", label: "Selected Projects" },
+            { number: "2", label: "Professional Programs" },
+            { number: "2027", label: "Expected Graduation" },
           ].map(({ number, label }, i) => (
             <div
               key={label}
