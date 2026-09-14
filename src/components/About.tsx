@@ -10,7 +10,7 @@ const INFO_ROWS = [
 const EDUCATION = [
   {
     school: "University of Kigali",
-    degree: "Bachelor's in Computer Science",
+    degree: "A0 / Bachelor Level in Information Technology",
     status: "Ongoing — Expected Jan 2027",
   },
   {
@@ -20,7 +20,11 @@ const EDUCATION = [
   },
 ];
 
-const CERTS = ["Andela Program", "FreeCodeCamp", "She Can Code (ongoing)"];
+const CERTS = [
+  "Andela Program Certificate",
+  "FreeCodeCamp Certificates",
+  "SheCanCode Advanced Backend Development",
+];
 
 export default function About() {
   return (
@@ -75,32 +79,32 @@ export default function About() {
 
             <div className="space-y-5 text-muted font-syne leading-relaxed mb-12">
               <p>
-                I&apos;m a Frontend &amp; Mobile Developer who genuinely enjoys
-                the challenge of turning complex requirements into clean,
-                intuitive interfaces. My focus is on building scalable,
-                component-driven UIs — whether that&apos;s a cross-platform
-                mobile app in React Native or a server-rendered web platform in
-                Next.js.
+                I&apos;m a Software Developer who enjoys turning complex
+                requirements into practical, maintainable digital solutions.
+                My experience spans backend services, web platforms, and
+                cross-platform mobile applications.
               </p>
               <p>
                 I care about the details that make software feel right: smooth
                 navigation flows, responsive layouts that hold up on any screen,
                 authentication that doesn&apos;t frustrate users, and API
                 integrations that are reliable and well-structured. I&apos;ve
-                worked across the stack — from PHP &amp; MySQL backends to
-                GraphQL APIs and Supabase — which gives me a practical
-                understanding of how the full system fits together.
+                worked across the stack — from Java and Spring Boot backend
+                services to GraphQL APIs, PostgreSQL, Docker, and React Native
+                applications — which gives me a practical understanding of how
+                the full system fits together.
               </p>
               <p>
-                In 2024, I completed an Industrial Attachment at Andela Rwanda,
-                where I worked within an agile engineering team, contributed to
-                frontend implementation tasks, and sharpened my debugging and
-                project coordination skills alongside experienced engineers.
+                Through Andela Rwanda, I gained professional software
+                development experience contributing to mobile applications and
+                collaborative engineering projects. I also completed advanced
+                backend training at SheCanCode, covering Java, Spring Boot,
+                security, databases, REST APIs, and Docker.
               </p>
               <p>
-                I&apos;m currently in my third year at the University of Kigali
-                while actively building and shipping projects as an independent
-                developer. I learn fast, take ownership of my work, and I&apos;m
+                I&apos;m currently pursuing an A0 / Bachelor-level Information
+                Technology degree at the University of Kigali, expected in
+                January 2027. I learn fast, take ownership of my work, and I&apos;m
                 always looking for the next problem worth solving.
               </p>
             </div>
