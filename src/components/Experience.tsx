@@ -1,37 +1,36 @@
 const TIMELINE = [
   {
     year: "2024",
-    role: "Mobile Developer Intern",
+    role: "Mobile Developer / Industrial Attachment",
     company: "Andela Rwanda",
-    type: "Internship",
+    type: "Professional experience",
     detail:
-      "Collaborated in agile engineering workflows at one of Africa's leading software programs. Contributed to frontend implementation tasks, participated in code reviews, and supported debugging and project coordination alongside senior engineers.",
+      "Contributed to mobile applications within a collaborative software development team using React Native, TypeScript, GraphQL, and Apollo Client.",
     highlights: [
-      "Worked within structured sprint cycles and daily standups",
-      "Contributed to React Native UI implementation tasks",
-      "Gained hands-on experience with professional Git workflows and PR reviews",
-      "Developed debugging skills in a team-based engineering environment",
+      "Built authentication and profile features",
+      "Contributed to dashboards, localization, and scheduling workflows",
+      "Participated in professional software engineering practices",
     ],
   },
   {
-    year: "2023 – Now",
-    role: "Independent Developer & Freelancer",
-    company: "Self-employed",
-    type: "Freelance",
+    year: "2026",
+    role: "Advanced Backend Trainee",
+    company: "SheCanCode",
+    type: "Training",
     detail:
-      "Building and shipping full-stack web and mobile projects independently while completing a Bachelor's degree. Responsible for the full development lifecycle — from architecture decisions to deployment.",
+      "Completed advanced backend training focused on Java, Spring Boot, Spring MVC, Spring Data JPA, Spring Security, PostgreSQL, REST APIs, and Docker.",
     highlights: [
-      "Delivered a full-stack Library Management System (PHP, MySQL, Auth)",
-      "Built a Next.js appointment platform with Supabase and real-time data",
-      "Developed multiple React Native mobile screens with GraphQL integration",
-      "Managed deployments on Vercel with CI/CD via GitHub",
+      "Built database-driven backend services",
+      "Implemented authentication and authorization",
+      "Applied software engineering practices to real-world projects",
+      "Practiced containerized development with Docker",
     ],
   },
 ];
 
 const TYPE_STYLES: Record<string, string> = {
-  Internship: "bg-leaf/10 text-leaf border-leaf/20",
-  Freelance: "bg-gold/10 text-gold border-gold/30",
+  "Professional experience": "bg-leaf/10 text-leaf border-leaf/20",
+  Training: "bg-gold/10 text-gold border-gold/30",
 };
 
 export default function Experience() {
@@ -49,11 +48,10 @@ export default function Experience() {
               <span className="italic text-leaf">growth.</span>
             </h2>
             <p className="font-syne text-muted leading-relaxed">
-              A focused track record of real-world engineering experience —
-              from structured internships at top African tech programs to
-              independent project delivery. Every role has sharpened my
-              ability to write better code, work in teams, and ship things
-              that work.
+              A growing record of professional software development and
+              advanced backend training, with practical experience across
+              mobile applications, APIs, databases, security, and
+              containerization.
             </p>
           </div>
 
