@@ -60,7 +60,7 @@ export default function Hero() {
             View my work
           </a>
           <a
-            href="/Mbabazi_Diane_CV.pdf"
+            href="/Mbabazi_Resume.pdf"
             download
             className="inline-flex items-center gap-2 px-7 py-3 border border-[var(--border2)] text-ink font-syne text-sm rounded hover:border-leaf hover:text-leaf transition-colors"
           >
