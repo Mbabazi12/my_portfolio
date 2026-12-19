@@ -46,7 +46,7 @@ export default function About() {
                   Mbabazi Diane
                 </p>
                 <p className="font-syne text-sm text-muted mt-1">
-                  Frontend &amp; Mobile Developer
+                  Software Engineer
                 </p>
               </div>
 
@@ -79,7 +79,7 @@ export default function About() {
 
             <div className="space-y-5 text-muted font-syne leading-relaxed mb-12">
               <p>
-                I&apos;m a Software Developer who enjoys turning complex
+                I&apos;m a Software Engineer who enjoys turning complex
                 requirements into practical, maintainable digital solutions.
                 My experience spans backend services, web platforms, and
                 cross-platform mobile applications.

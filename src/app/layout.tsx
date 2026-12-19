@@ -26,9 +26,9 @@ const dmMono = DM_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Mbabazi Diane — Frontend & Mobile Developer",
+  title: "Mbabazi Diane — Software Engineer",
   description:
-    "Portfolio of Mbabazi Diane, a Frontend & Mobile Developer based in Kigali, Rwanda. Specialising in React Native, Next.js, and TypeScript.",
+    "Portfolio of Mbabazi Diane, a Software Engineer based in Kigali, Rwanda. Specialising in React Native, Next.js, and TypeScript.",
 };
 
 export default function RootLayout({

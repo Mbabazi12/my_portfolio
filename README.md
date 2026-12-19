@@ -1,5 +1,5 @@
 ﻿# 🌟 Mbabazi Diane's Portfolio
-Welcome to my GitHub portfolio! I'm a passionate developer with 
+Welcome to my GitHub portfolio! I'm a passionate Software Engineer with 
 a focus on building elegant, scalable, and user-centric applications. 
 Here, you'll find a showcase of my projects that demonstrate my skills in 
 Next.js, TypeScript, Tailwind CSS, and more. 🚀

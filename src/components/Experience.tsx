@@ -1,5 +1,18 @@
 const TIMELINE = [
   {
+    year: "2026",
+    role: "Generalist, AI Training Projects",
+    company: "Mercor · Glowstone",
+    type: "Contract",
+    detail:
+      "Worked on structured, project-based AI training tasks, following detailed requirements and quality guidelines.",
+    highlights: [
+      "Prepared and organized project deliverables",
+      "Documented workflows for task review",
+      "Followed detailed project requirements and quality standards",
+    ],
+  },
+  {
     year: "2024",
     role: "Mobile Developer / Industrial Attachment",
     company: "Andela Rwanda",
@@ -31,6 +44,7 @@ const TIMELINE = [
 const TYPE_STYLES: Record<string, string> = {
   "Professional experience": "bg-leaf/10 text-leaf border-leaf/20",
   Training: "bg-gold/10 text-gold border-gold/30",
+  Contract: "bg-gold/10 text-gold border-gold/30",
 };
 
 export default function Experience() {
