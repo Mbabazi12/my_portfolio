@@ -16,7 +16,7 @@ export default function Hero() {
           className="animate-fade-up font-syne text-sm tracking-[0.2em] uppercase text-muted mb-4"
           style={{ animationDelay: "0.05s" }}
         >
-          Frontend &amp; Mobile Developer
+          Software Engineer
         </p>
 
         {/* Main heading */}
